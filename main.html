@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura Cliente/Servidor</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff0ff 0%, #b57edc 100%);
+            color: #4b1c71;
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 10px 15px;
+        }
+        
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            background: rgba(106, 17, 203, 0.7);
+            display: inline-block;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(175, 41, 212, 0.9);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #4b1c71;
+        }
+        
+        .card p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .card ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .card li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .full-width {
+            grid-column: 1 / span 2;
+        }
+
+        .diagram {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .server, .client {
+            display: inline-block;
+            vertical-align: middle;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 0 20px;
+            min-width: 150px;
+        }
+        
+        .server {
+            background-color: rgba(146, 90, 206, 0.5);
+        }
+        
+        .client {
+            background-color: rgba(210, 85, 212, 0.5);
+        }
+        
+        .arrow {
+            display: inline-block;
+            font-size: 2rem;
+            vertical-align: middle;
+            margin: 0 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .full-width {
+                grid-column: 1;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 10px 0;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Arquitectura Cliente/Servidor</h1>
+            <p>Fundamentos del desarrollo web moderno</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Inicio</a></li>
+                <li><a href="#diseno-usuario">Diseño Centrado en el Usuario</a></li>
+                <li><a href="#investigacion-requisitos">Investigación y Análisis</a></li>
+            </ul>
+        </nav>
+        
+        <div class="main-content">
+            <div class="card">
+                <h2>¿Qué es?</h2>
+                <p>La arquitectura cliente-servidor es un modelo de diseño de software en el que las tareas se reparten entre los proveedores de recursos o servicios, llamados servidores, y los demandantes, llamados clientes.</p>
+                <p>Un cliente realiza peticiones a otro programa, el servidor, quien le da respuesta. Esta idea también se puede aplicar a programas que se ejecutan sobre una sola computadora.</p>
+            </div>
+            
+            <div class="card">
+                <h2>Componentes</h2>
+                <p><strong>Cliente:</strong> Aplicación que solicita recursos o servicios. En web, normalmente es un navegador.</p>
+                <p><strong>Servidor:</strong> Aplicación que provee recursos o servicios. Espera las peticiones del cliente y responde a ellas.</p>
+                <p><strong>Red:</strong> Medio de comunicación a través del cual se conectan cliente y servidor (normalmente Internet).</p>
+            </div>
+            
+            <div class="card full-width">
+                <h2>Funcionamiento</h2>
+                <p>El cliente y el servidor se comunican mediante un conjunto de reglas y formatos de mensaje definidos llamado protocolo. Para la web, este protocolo es HTTP (HyperText Transfer Protocol).</p>
+                <p>El proceso básico implica: 1) El cliente envía una solicitud, 2) El servidor procesa la solicitud, 3) El servidor envía una respuesta, 4) El cliente procesa la respuesta.</p>
+            </div>
+            
+            <div class="card">
+                <h2>Ventajas</h2>
+                <ul>
+                    <li>Centralización del control</li>
+                    <li>Escalabilidad</li>
+                    <li>Mantenimiento simplificado</li>
+                    <li>Seguridad mejorada</li>
+                    <li>Interoperabilidad</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Ejemplos</h2>
+                <ul>
+                    <li>Navegador web y servidor web</li>
+                    <li>Cliente de correo y servidor de correo</li>
+                    <li>Aplicación de banco online</li>
+                    <li>Redes sociales</li>
+                    <li>Plataformas de streaming</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="diagram">
+            <div class="client">
+                <h3>Cliente</h3>
+                <p>(Navegador)</p>
+            </div>
+            <div class="arrow">⇄</div>
+            <div class="server">
+                <h3>Servidor</h3>
+                <p>(Aplicación)</p>
+            </div>
+        </div>
+    <section id="diseno-usuario" class="main-content" style="display: none;">
+            <div class="card full-width">
+                <h2>Diseño Centrado en el Usuario</h2>
+                <p>El diseño centrado en el usuario (DCU) es un enfoque de diseño que prioriza las necesidades, deseos y limitaciones de los usuarios finales en cada etapa del proceso de diseño.</p>
+            </div>
+            
+            <div class="card">
+                <h2>Principios Fundamentales</h2>
+                <ul>
+                    <li>Empatía con los usuarios</li>
+                    <li>Participación activa del usuario</li>
+                    <li>Diseño iterativo</li>
+                    <li>Enfoque multidisciplinario</li>
+                    <li>Evaluación continua</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Beneficios</h2>
+                <ul>
+                    <li>Mejora la usabilidad</li>
+                    <li>Aumenta la satisfacción del usuario</li>
+                    <li>Reduce costos de desarrollo</li>
+                    <li>Disminuye la curva de aprendizaje</li>
+                    <li>Incrementa la adopción del producto</li>
+                </ul>
+            </div>
+            
+            <div class="card full-width">
+                <h2>Proceso de DCU</h2>
+                <p>1. Investigación: comprender a los usuarios y su contexto.</p>
+                <p>2. Diseño conceptual: crear prototipos y wireframes.</p>
+                <p>3. Pruebas de usabilidad: evaluar con usuarios reales.</p>
+                <p>4. Implementación: desarrollar el producto final.</p>
+                <p>5. Evaluación continua: recoger feedback y mejorar.</p>
+            </div>
+        </section>
+
+        <section id="investigacion-requisitos" class="main-content" style="display: none;">
+            <div class="card full-width">
+                <h2>Investigación para Análisis de Requisitos</h2>
+                <p>La investigación del entorno es fundamental para identificar, comprender y documentar las necesidades y restricciones que debe satisfacer un sistema software.</p>
+            </div>
+            
+            <div class="card">
+                <h2>Técnicas de Investigación</h2>
+                <ul>
+                    <li>Entrevistas con stakeholders</li>
+                    <li>Cuestionarios y surveys</li>
+                    <li>Observación contextual</li>
+                    <li>Análisis de documentos</li>
+                    <li>Benchmarking competitivo</li>
+                    <li>Grupos focales</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Tipos de Requisitos</h2>
+                <ul>
+                    <li><strong>Funcionales:</strong> Funciones específicas del sistema</li>
+                    <li><strong>No funcionales:</strong> Rendimiento, seguridad, usabilidad</li>
+                    <li><strong>De negocio:</strong> Objetivos organizacionales</li>
+                    <li><strong>De usuario:</strong> Necesidades de los usuarios finales</li>
+                </ul>
+            </div>
+            
+            <div class="card full-width">
+                <h2>Proceso de Análisis</h2>
+                <p>1. Recopilación de información: mediante diversas técnicas de investigación.</p>
+                <p>2. Clasificación: organizar la información por categorías y prioridades.</p>
+                <p>3. Especificación: documentar los requisitos de manera clara y precisa.</p>
+                <p>4. Validación: verificar con stakeholders que los requisitos son correctos.</p>
+                <p>5. Gestión de cambios: controlar las modificaciones durante el proyecto.</p>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>© 2025 Desarrollo Web - Arquitectura Cliente/Servidor, Diseño Centrado en el Usuario e Investigación para Análisis de Requisitos</p>
+    </footer>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a');
+            const sections = document.querySelectorAll('.main-content');
+            
+
+            sections[0].style.display = 'grid';
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    
+                    this.classList.add('active');
+
+                    sections.forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    
+                    if (this.getAttribute('href') === '#') {
+                        sections[0].style.display = 'grid';
+                    } else {
+                        const targetSection = document.querySelector(this.getAttribute('href'));
+                        if (targetSection) {
+                            targetSection.style.display = 'grid';
+                            window.scrollTo({
+                                top: targetSection.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
